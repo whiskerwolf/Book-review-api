@@ -1,0 +1,56 @@
+[
+  {
+    "id": 1761816646227,
+    "bookTitle": "The Hobbit",
+    "author": "J.R.R. Tolkien",
+    "reviewText": "Amazing read",
+    "rating": 5,
+    "tags": [
+      "fantasy"
+    ]
+  },
+  {
+    "id": 1761816653313,
+    "bookTitle": "The Hobbit",
+    "author": "J.R.R. Tolkien",
+    "reviewText": "Amazing read",
+    "rating": 5,
+    "tags": [
+      "fantasy"
+    ]
+  },
+  {
+    "id": 1761816707414,
+    "bookTitle": "The Hobbit",
+    "author": "J.R.R. Tolkien",
+    "reviewText": "Amazing read",
+    "rating": 5,
+    "tags": [
+      "fantasy"
+    ]
+  },
+  {
+    "id": 1761817641863,
+    "bookTitle": "The Hobbit",
+    "author": "J.R.R. Tolkien",
+    "reviewText": "An epic adventure through Middle-earth!",
+    "rating": 5,
+    "tags": [
+      "fantasy",
+      "classic"
+    ],
+    "createdAt": "2025-10-30T09:47:21.863Z"
+  },
+  {
+    "id": 1761817646763,
+    "bookTitle": "The Hobbit",
+    "author": "J.R.R. Tolkien",
+    "reviewText": "An epic adventure through Middle-earth!",
+    "rating": 5,
+    "tags": [
+      "fantasy",
+      "classic"
+    ],
+    "createdAt": "2025-10-30T09:47:26.763Z"
+  }
+]
