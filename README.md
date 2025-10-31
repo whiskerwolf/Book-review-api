@@ -1,30 +1,30 @@
-# 📚 Advanced Book Review API
+# Book Review API
 
-A secure Node.js + Express backend API that allows authenticated users to submit new book reviews.
+A secure Node.js and Express backend API that allows authenticated users to submit new book reviews.
 
-## 🚀 Setup Instructions
+## Setup Instructions
 
 1. Clone or unzip the folder.
 2. Run `npm install` to install dependencies.
 3. Copy `.env.example` to `.env` and set your `API_KEY`.
 4. Start the server:
-   ```bash
+   bash
    npm start
-   ```
+   
 
-## 🧠 Endpoint
+## Endpoint
 
-**POST /api/reviews**  
+POST /api/reviews
 Add a new book review (requires API key).
 
 ### Headers
-```
+
 x-api-key: your_api_key_here
 Content-Type: application/json
-```
+
 
 ### Body
-```json
+json
 {
   "bookTitle": "The Hobbit",
   "author": "J.R.R. Tolkien",
@@ -32,13 +32,11 @@ Content-Type: application/json
   "rating": 5,
   "tags": ["fantasy"]
 }
-```
+
 
 ### Response
-```json
+json
 {
   "message": "Review added successfully",
   "review": { ... }
 }
-```
-

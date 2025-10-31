@@ -1,95 +1,76 @@
 // routes/reviews.js
 const express = require('express');
-const fs = require('fs');
-const path = require('path');
-
 const router = express.Router();
-const dataPath = path.join(__dirname, '../data/reviews.json');
 
-// ✅ Ensure data folder exists
-const dataDir = path.join(__dirname, '../data');
-if (!fs.existsSync(dataDir)) {
-  fs.mkdirSync(dataDir);
-}
+let reviews = [];
 
-// ✅ POST - Add a new book review
+// POST - Add new review
 router.post('/', (req, res) => {
-  try {
-    const { bookTitle, author, reviewText, rating, tags } = req.body;
+  const { bookTitle, author, reviewText, rating, tags } = req.body;
 
-    // Validation
-    if (!bookTitle || !author || !reviewText || !rating) {
-      return res.status(400).json({ error: 'All fields are required' });
-    }
-
-    // Read existing data or initialize empty array
-    let reviews = [];
-    if (fs.existsSync(dataPath)) {
-      const fileData = fs.readFileSync(dataPath, 'utf-8');
-      reviews = JSON.parse(fileData || '[]');
-    }
-
-    // Create new review
-    const newReview = {
-      id: Date.now(),
-      bookTitle,
-      author,
-      reviewText,
-      rating: Number(rating),
-      tags: tags || [],
-      createdAt: new Date().toISOString(),
-    };
-
-    // Add new review to list
-    reviews.push(newReview);
-
-    // Save updated reviews
-    fs.writeFileSync(dataPath, JSON.stringify(reviews, null, 2));
-
-    res.status(201).json({
-      message: 'Review added successfully!',
-      review: newReview,
-    });
-  } catch (err) {
-    console.error('Error adding review:', err);
-    res.status(500).json({ error: 'Failed to add review' });
+  if (!bookTitle || !author || !reviewText || !rating) {
+    return res.status(400).json({ error: 'All fields are required' });
   }
+
+  const newReview = {
+    id: Date.now(),
+    bookTitle,
+    author,
+    reviewText,
+    rating,
+    tags: tags || [],
+    createdAt: new Date()
+  };
+
+  reviews.push(newReview);
+  res.status(201).json({ message: 'Review added successfully', review: newReview });
 });
 
-// ✅ GET - Fetch all reviews with optional filters and sorting
+// GET - Fetch all reviews
 router.get('/', (req, res) => {
-  try {
-    if (!fs.existsSync(dataPath)) {
-      return res.json([]);
-    }
+  res.json(reviews);
+});
 
-    const data = JSON.parse(fs.readFileSync(dataPath, 'utf-8')) || [];
-    let filtered = [...data];
+// PUT - Update a review by ID
+router.put('/:id', (req, res) => {
+  const { id } = req.params;
+  const { bookTitle, author, reviewText, rating, tags } = req.body;
 
-    const { author, rating, sort } = req.query;
-
-    // Optional filtering
-    if (author)
-      filtered = filtered.filter((r) =>
-        r.author.toLowerCase().includes(author.toLowerCase())
-      );
-    if (rating)
-      filtered = filtered.filter((r) => r.rating === Number(rating));
-
-    // Optional sorting
-    if (sort) {
-      const [key, order] = sort.split(':');
-      filtered.sort((a, b) => {
-        const result = a[key] > b[key] ? 1 : -1;
-        return order === 'desc' ? -result : result;
-      });
-    }
-
-    res.json(filtered);
-  } catch (err) {
-    console.error('Error fetching reviews:', err);
-    res.status(500).json({ error: 'Failed to load reviews' });
+  const reviewIndex = reviews.findIndex(r => r.id == id);
+  if (reviewIndex === -1) {
+    return res.status(404).json({ error: 'Review not found' });
   }
+
+  reviews[reviewIndex] = {
+    ...reviews[reviewIndex],
+    bookTitle,
+    author,
+    reviewText,
+    rating,
+    tags: tags || [],
+    updatedAt: new Date()
+  };
+
+  res.json({
+    message: 'Review updated successfully',
+    updatedReview: reviews[reviewIndex]
+  });
+});
+
+// DELETE - Remove a review by ID
+router.delete('/:id', (req, res) => {
+  const { id } = req.params;
+  const reviewIndex = reviews.findIndex(r => r.id == id);
+
+  if (reviewIndex === -1) {
+    return res.status(404).json({ error: 'Review not found' });
+  }
+
+  const deletedReview = reviews.splice(reviewIndex, 1);
+  res.json({
+    message: 'Review deleted successfully',
+    deletedReview: deletedReview[0]
+  });
 });
 
 module.exports = router;
